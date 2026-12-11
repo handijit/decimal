@@ -1,0 +1,15 @@
+{
+  "extends": "@handijitcom/config/tsconfig/library.json",
+  "compilerOptions": {
+    // Node 24 (the engines floor) and every evergreen browser since 2020 run ES2022 natively,
+    // BigInt included; nothing to downlevel.
+    "target": "ES2022",
+    // No DOM: the package uses nothing but the language, so a browser-only API is a type error.
+    "lib": ["ES2022"],
+    // The zod entry imports the core by its published name; it stays external in the build, and
+    // type checking reads it from source.
+    "paths": {
+      "@handijitcom/decimal": ["./lib/index.ts"]
+    }
+  }
+}
