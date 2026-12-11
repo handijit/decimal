@@ -27,7 +27,7 @@ package writes its own multiply-and-round again.
 - **Zod schemas that carry their scale** (`@handijitcom/decimal/zod`): a table registry, an export
   and a screen read a column's scale from its schema.
 - **Zero dependencies.** Zod is an optional peer, needed only by the zod entry.
-- **208 tests, 100 % coverage** of statements, branches, functions and lines.
+- **179 tests, 100 % coverage** of statements, branches, functions and lines.
 - **Size**: 6.33 kB gzip for the core entry as shipped (unminified ESM, with comments), 1.76 kB
   for `zod`.
 
@@ -437,7 +437,7 @@ adds the entry layering (the core entry imports neither Zod nor the zod entry; t
 reaches the core only through `@handijitcom/decimal`). CI runs the gate on Node 24 (the engines
 floor) and 26 (the Active LTS).
 
-The 208 tests run in Node; coverage must stay at 100 %. Each module has its own test file,
+The 179 tests run in Node; coverage must stay at 100 %. Each module has its own test file,
 `index.test.ts` and `zod.test.ts` pin each entry's exports, `types.test.ts` the type surface,
 `regression.test.ts` the fixed bugs and `readme.test.ts` the examples of this README.
 `scripts/verify-build.mjs` checks that each built entry imports only what its consumers have,

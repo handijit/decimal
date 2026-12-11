@@ -1,9 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import roundTogether from "../lib/helpers/round-together.helper";
 import allocate from "../lib/modules/allocate";
 import sum from "../lib/modules/sum";
-import type { Rational } from "../lib/types/rational";
 import scaled from "../lib/zod/scaled";
 
 describe("1.0.0 (previously @handijit/decimal 0.2.0)", () => {
@@ -21,17 +19,6 @@ describe("1.0.0 (previously @handijit/decimal 0.2.0)", () => {
     expect(() => allocate(100, weights, "lastShare")).toThrow(
       new TypeError(
         "allocate: weights[1] must be a safe integer, received undefined"
-      )
-    );
-  });
-
-  test("roundTogether accepted a sparse list and returned results with a hole", () => {
-    const third: Rational = { numerator: 1n, denominator: 3n };
-    // eslint-disable-next-line no-sparse-arrays -- the hole is the point
-    const values = [third, , third] as Rational[];
-    expect(() => roundTogether(values, 0)).toThrow(
-      new TypeError(
-        "roundTogether: values[1] must be a Rational with BigInt parts, received undefined"
       )
     );
   });

@@ -34,11 +34,10 @@ same exports, signatures and results as 0.2.0 apart from the fixes below;
   documented error table and every digit count of the core entry do. A whole number outside 0 to
   20 is still a `RangeError`.
 
-### Notes
+### Removed
 
-- The exact fractions (`rational`, `addRational`, … `rationalToScaled`) and `roundTogether`,
-  written after 0.2.0, stay internal and tested; no entry exports them. The same hole fix
-  applies to `roundTogether`.
+- The exact fractions (`rational` … `rationalToScaled`) and `roundTogether`, written after 0.2.0
+  but never exported or used by any function: dead code.
 
 ## [0.2.0] - 2026-11-12
 

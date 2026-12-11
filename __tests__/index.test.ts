@@ -49,7 +49,7 @@ describe("public entry point", () => {
   });
 
   test("should keep the internal helpers off the surface", () => {
-    for (const name of ["roundTogether", "rational", "quotient", "brand"]) {
+    for (const name of ["quotient", "brand"]) {
       expect(name in api).toBe(false);
     }
   });
