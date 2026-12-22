@@ -27,8 +27,8 @@ package writes its own multiply-and-round again.
 - **Zod schemas that carry their scale** (`@handijitcom/decimal/zod`): a table registry, an export
   and a screen read a column's scale from its schema.
 - **Zero dependencies.** Zod is an optional peer, needed only by the zod entry.
-- **179 tests, 100 % coverage** of statements, branches, functions and lines.
-- **Size**: 6.33 kB gzip for the core entry as shipped (unminified ESM, with comments), 1.76 kB
+- **189 tests, 100 % coverage** of statements, branches, functions and lines.
+- **Size**: 6.49 kB gzip for the core entry as shipped (unminified ESM, with comments), 1.81 kB
   for `zod`.
 
 ## Table of contents
@@ -349,10 +349,10 @@ Measured by `npm run size` on the unminified builds (Node 26):
 
 | File              | Raw      | Gzip    | Brotli  |
 | ----------------- | -------- | ------- | ------- |
-| `build/index.mjs` | 20.88 kB | 6.33 kB | 5.52 kB |
-| `build/index.cjs` | 21.42 kB | 6.41 kB | 5.60 kB |
-| `build/zod.mjs`   | 4.53 kB  | 1.76 kB | 1.48 kB |
-| `build/zod.cjs`   | 4.71 kB  | 1.81 kB | 1.51 kB |
+| `build/index.mjs` | 21.55 kB | 6.49 kB | 5.64 kB |
+| `build/index.cjs` | 22.12 kB | 6.58 kB | 5.74 kB |
+| `build/zod.mjs`   | 4.70 kB  | 1.81 kB | 1.51 kB |
+| `build/zod.cjs`   | 4.91 kB  | 1.86 kB | 1.55 kB |
 
 The gzip budgets are 7 kB for the core entry and 2 kB for the zod entry; `npm run verify` fails
 past them. The package has no module-level state and declares `"sideEffects": false`, so a
