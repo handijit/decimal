@@ -7,6 +7,7 @@ import {
   asKurus,
   asPct2,
   asPpm,
+  asRatio6,
   asPrice4,
   asQty4,
   asRate6,
@@ -17,6 +18,7 @@ import {
   parseDecimalText,
   percentOf,
   ppmOf,
+  ratioOf,
   rateFromAmounts,
   rescale,
   SCALE,
@@ -82,6 +84,7 @@ describe("README", () => {
       40_000_000
     );
     expect(ppmOf(asKurus(100_000), asPpm(17_925))).toBe(1793);
+    expect(ratioOf(asKurus(100_000), asRatio6(1_234_567))).toBe(123_457);
     expect(allocate(asKurus(100_000), [1, 1, 1], "lastShare")).toEqual([
       33_333, 33_333, 33_334,
     ]);
@@ -149,7 +152,14 @@ describe("README", () => {
   });
 
   test("the scaled types table", () => {
-    expect(SCALE).toEqual({ qty4: 4, price4: 4, rate6: 6, pct2: 2, ppm: 4 });
+    expect(SCALE).toEqual({
+      qty4: 4,
+      price4: 4,
+      rate6: 6,
+      pct2: 2,
+      ppm: 4,
+      ratio6: 6,
+    });
     expect(BASE_RATE).toBe(10 ** SCALE.rate6);
   });
 });

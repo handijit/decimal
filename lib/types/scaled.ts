@@ -4,7 +4,8 @@
 declare const SCALE_KIND: unique symbol;
 
 /** The names of the contract's scaled integer types. */
-type ScaleKind = "kurus" | "qty4" | "price4" | "rate6" | "pct2" | "ppm";
+type ScaleKind =
+  "kurus" | "qty4" | "price4" | "rate6" | "pct2" | "ppm" | "ratio6";
 
 /** A safe integer that stands for a decimal at a declared scale. */
 type ScaledInteger<Kind extends ScaleKind> = number & {
@@ -28,6 +29,12 @@ type Pct2 = ScaledInteger<"pct2">;
 
 /** A fine ratio in parts per million: %1,7925 is `17925`. */
 type Ppm = ScaledInteger<"ppm">;
+
+/**
+ * A plain ratio times a million: a coefficient, an index, a price adjustment ratio, which may be
+ * above one. 1,234567 is `1234567`.
+ */
+type Ratio6 = ScaledInteger<"ratio6">;
 
 /**
  * A number type without its literal: `allocate(100, …)` gives `number[]`, not `100[]`, and a
@@ -68,6 +75,7 @@ export type {
   Price4,
   Qty4,
   Rate6,
+  Ratio6,
   RoundingMode,
   ScaledInteger,
   ScaleInfo,

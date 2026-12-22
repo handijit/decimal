@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/decimal",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Fixed-point money, quantity, price, rate and percentage arithmetic: branded scaled integers, BigInt intermediate products, one rounding rule, the line, tax and currency formulas, allocation that keeps every kuruş, exact decimal text and Zod schemas that carry their scale.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",

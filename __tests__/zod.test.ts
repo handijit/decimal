@@ -11,6 +11,7 @@ const EXPECTED_EXPORTS = [
   "price4",
   "qty4",
   "rate6",
+  "ratio6",
   "scaleOf",
   "scaled",
 ] as const;

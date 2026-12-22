@@ -24,6 +24,7 @@ import {
   asKurus,
   asPct2,
   asPpm,
+  asRatio6,
   asPrice4,
   asQty4,
   asRate6,
@@ -57,7 +58,7 @@ describe("type surface", () => {
     expectTypeOf(asPpm(1)).toEqualTypeOf<Ppm>();
     expectTypeOf<Kurus>().toEqualTypeOf<ScaledInteger<"kurus">>();
     expectTypeOf<ScaleKind>().toEqualTypeOf<
-      "kurus" | "qty4" | "price4" | "rate6" | "pct2" | "ppm"
+      "kurus" | "qty4" | "price4" | "rate6" | "pct2" | "ppm" | "ratio6"
     >();
   });
 
@@ -76,6 +77,8 @@ describe("type surface", () => {
     expect(lineAmount(asQty4(10_000), asQty4(10_000))).toBe(100);
     // @ts-expect-error a raw number must go through a check first
     expect(lineAmount(10_000, asPrice4(10_000))).toBe(100);
+    // @ts-expect-error a ratio is not an exchange rate
+    expect(toBase(asKurus(100), asRatio6(1_000_000))).toBe(100);
     // @ts-expect-error a ppm is not a percentage
     expect(percentOf(asKurus(100), asPpm(1))).toBe(0);
     // @ts-expect-error percentOf takes amounts and unit prices only

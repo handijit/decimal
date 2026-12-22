@@ -12,7 +12,7 @@ quantities, unit prices, exchange rates and percentages, is a safe integer at a 
 this package holds the types, the one rounding rule and every formula that touches them, so no
 package writes its own multiply-and-round again.
 
-- **Branded scaled integers**: `Kurus`, `Qty4`, `Price4`, `Rate6`, `Pct2`, `Ppm`. A quantity
+- **Branded scaled integers**: `Kurus`, `Qty4`, `Price4`, `Rate6`, `Pct2`, `Ppm`, `Ratio6`. A quantity
   cannot be passed where an amount is expected, and a raw number becomes one only through a check.
 - **Exact**: every intermediate product is a `BigInt`, rounded once, on the exact result. A
   result past the safe integer range is a `RangeError`, never a silently rounded double.
@@ -138,9 +138,10 @@ past 2⁵³ − 1 at its scale is a `RangeError` by design.
 | `Rate6`  | An exchange rate: one foreign unit in lira             | 6                                | 34,123456 → `34123456`                     |
 | `Pct2`   | A percentage (VAT, discount, withholding, increase)    | 2 (in percent)                   | %20 → `2000`; %12,5 → `1250`               |
 | `Ppm`    | A fine ratio (POS commission, a threshold)             | parts per million (4 in percent) | %1,7925 → `17925`                          |
+| `Ratio6` | A plain ratio (a coefficient, an index), above 1 too   | 6                                | 1,234567 → `1234567`                       |
 
 At run time each is a plain number; the brand exists for the type checker only. `SCALE` holds the
-fixed scales (`{ qty4: 4, price4: 4, rate6: 6, pct2: 2, ppm: 4 }`), counted from the unit a value
+fixed scales (`{ qty4: 4, price4: 4, rate6: 6, pct2: 2, ppm: 4, ratio6: 6 }`), counted from the unit a value
 is shown in. An amount's minor digits come from the program's currency table (TRY, USD, EUR 2;
 JPY 0; KWD 3; a gram of gold 3); every function that takes an amount takes them as
 `minorDigits`, 2 (the lira's) by default.
@@ -152,7 +153,7 @@ The base currency is always the lira: `BASE_CURRENCY` is `"TRY"`, `BASE_MINOR_DI
 
 Every formula rounds once, on its exact result, **half away from zero**: 2,5 → 3, −2,5 → −3,
 0,135 TL → 0,14 TL, −0,135 TL → −0,14 TL. The formulas (`lineAmount`, `unitPrice`, `percentOf`,
-`ppmOf`, `toBase`, `fromBase`, `convert`, `rateFromAmounts`, `allocate`) always do; they take no
+`ppmOf`, `ratioOf`, `toBase`, `fromBase`, `convert`, `rateFromAmounts`, `allocate`) always do; they take no
 mode, so a stored value cannot be rounded another way by mistake.
 
 The primitives (`divideRounded`, `mulDiv`, `rescale`, `parseDecimalText`, `fromNumber`) take
@@ -169,7 +170,7 @@ mulDiv(5, 1, 2, { mode: "halfEven" }); // 2
 
 ### Types (`@handijitcom/decimal`)
 
-- `Kurus`, `Qty4`, `Price4`, `Rate6`, `Pct2`, `Ppm`, and `ScaledInteger<Kind>` behind them;
+- `Kurus`, `Qty4`, `Price4`, `Rate6`, `Pct2`, `Ppm`, `Ratio6`, and `ScaledInteger<Kind>` behind them;
   `ScaleKind` is the union of their names.
 - `RoundingMode`: `"halfAwayFromZero" | "halfEven"`. `AllocationMode`: `"largestShare" | "lastShare"`.
 - `ScaleInfo`: a column's scale, `{ kind: "kurus", currencyField }`, `{ kind: "kurus", currency }`
@@ -179,16 +180,16 @@ mulDiv(5, 1, 2, { mode: "halfEven" }); // 2
 
 ### Constants
 
-| Constant            | Value                                                       |
-| ------------------- | ----------------------------------------------------------- |
-| `SCALE`             | `{ qty4: 4, price4: 4, rate6: 6, pct2: 2, ppm: 4 }`, frozen |
-| `BASE_CURRENCY`     | `"TRY"`                                                     |
-| `BASE_MINOR_DIGITS` | `2`                                                         |
-| `BASE_RATE`         | `1000000` (a `Rate6`: one lira per lira)                    |
+| Constant            | Value                                                                  |
+| ------------------- | ---------------------------------------------------------------------- |
+| `SCALE`             | `{ qty4: 4, price4: 4, rate6: 6, pct2: 2, ppm: 4, ratio6: 6 }`, frozen |
+| `BASE_CURRENCY`     | `"TRY"`                                                                |
+| `BASE_MINOR_DIGITS` | `2`                                                                    |
+| `BASE_RATE`         | `1000000` (a `Rate6`: one lira per lira)                               |
 
 ### Checks
 
-`asKurus`, `asQty4`, `asPrice4`, `asRate6`, `asPct2`, `asPpm` `(value: number)`: the value as the
+`asKurus`, `asQty4`, `asPrice4`, `asRate6`, `asPct2`, `asPpm`, `asRatio6` `(value: number)`: the value as the
 type, or a `TypeError` when it is not a safe integer. `-0` becomes `0`.
 
 ### Arithmetic
@@ -208,6 +209,7 @@ type, or a `TypeError` when it is not a safe integer. `-0` becomes `0`.
 | `unitPrice(amount: Kurus, qty: Qty4, { minorDigits }?)` → `Price4`                         | `round(amount × 10⁸ / (qty × 10^d))`                      |
 | `percentOf(value: Kurus \| Price4, rate: Pct2)` → same type                                | `round(value × pct2 / 10⁴)`                               |
 | `ppmOf(value: Kurus \| Price4, rate: Ppm)` → same type                                     | `round(value × ppm / 10⁶)`                                |
+| `ratioOf(value: Kurus \| Price4, ratio: Ratio6)` → same type                               | `round(value × ratio / 10⁶)`                              |
 | `toBase(amount: Kurus, rate: Rate6, { minorDigits }?)` → lira `Kurus`                      | `round(amount × rate × 10² / 10^(6 + d))`                 |
 | `fromBase(amountBase: Kurus, rate: Rate6, { minorDigits }?)` → `Kurus`                     | `round(amountBase × 10^(6 + d) / (rate × 10²))`           |
 | `convert(amount: Kurus, { fromRate, toRate, fromMinorDigits?, toMinorDigits? })` → `Kurus` | `round(amount × fromRate × 10^toD / (toRate × 10^fromD))` |
@@ -230,6 +232,7 @@ toBase(asKurus(12_345), asRate6(3_050_000_000), { minorDigits: 3 }); // 3765225:
 convert(asKurus(340_000), { fromRate: BASE_RATE, toRate: asRate6(34_000_000) }); // 10000: 100,00 USD
 rateFromAmounts(asKurus(4_000_000), asKurus(100_000)); // 40000000
 ppmOf(asKurus(100_000), asPpm(17_925)); // 1793: %1,7925 of 1.000,00 TL
+ratioOf(asKurus(100_000), asRatio6(1_234_567)); // 123457: 1.000,00 TL times 1,234567
 allocate(asKurus(100_000), [1, 1, 1], "lastShare"); // [33333, 33333, 33334]
 allocate(asKurus(1000), [5000, 3000, 2000], "largestShare"); // [500, 300, 200]
 allocate(asKurus(200), [1, 1, 1], "lastShare"); // [66, 67, 67]
@@ -250,13 +253,13 @@ normalised to it first (see the guides). Digits past the scale are rounded, and 
 
 ### Schemas (`@handijitcom/decimal/zod`)
 
-| Function                                                 | Schema                                                                                                                                 |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `kurus({ currencyField?, currency?, min?, max? })`       | an amount; its scale from the row's `currencyField` (default `"currency"`) or a fixed `currency` (`"TRY"` for `amount_base`), not both |
-| `qty4({ min?, max? })`, `price4(…)`, `pct2(…)`, `ppm(…)` | the fixed-scale kinds                                                                                                                  |
-| `rate6({ min?, max? })`                                  | a rate; `min` defaults to 1, since a rate is above zero                                                                                |
-| `scaled(scale, { min?, max? })`                          | a decimal at a scale the column declares, 0 to 20 (a custom number field)                                                              |
-| `scaleOf(schema)`                                        | the `ScaleInfo` of a schema made here, or `undefined`                                                                                  |
+| Function                                                              | Schema                                                                                                                                 |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `kurus({ currencyField?, currency?, min?, max? })`                    | an amount; its scale from the row's `currencyField` (default `"currency"`) or a fixed `currency` (`"TRY"` for `amount_base`), not both |
+| `qty4({ min?, max? })`, `price4(…)`, `pct2(…)`, `ppm(…)`, `ratio6(…)` | the fixed-scale kinds                                                                                                                  |
+| `rate6({ min?, max? })`                                               | a rate; `min` defaults to 1, since a rate is above zero                                                                                |
+| `scaled(scale, { min?, max? })`                                       | a decimal at a scale the column declares, 0 to 20 (a custom number field)                                                              |
+| `scaleOf(schema)`                                                     | the `ScaleInfo` of a schema made here, or `undefined`                                                                                  |
 
 Each schema is a Zod 4 `int()` (a safe integer; NaN, the infinities and fractions fail) whose
 output is the branded type (`ScaledSchema<T>`, a `z.ZodType<T, number>`). Bounds are in the

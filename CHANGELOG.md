@@ -7,6 +7,14 @@ and the package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- **`Ratio6`**, a plain ratio with six decimals (a price adjustment coefficient, an index): the type,
+  `asRatio6`, `ratioOf`, `SCALE.ratio6`, the `ratio6` scale kind and the zod schema `ratio6`. `Ppm`
+  counts in percent and `Rate6` is an exchange rate; neither stands for a ratio above one.
+
 ## [1.0.0] - 2026-12-12
 
 First release under the `@handijitcom` scope: previously `@handijit/decimal` 0.2.0, unpublished;

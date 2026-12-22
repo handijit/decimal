@@ -6,6 +6,7 @@ import asPpm from "./modules/as-ppm";
 import asPrice4 from "./modules/as-price4";
 import asQty4 from "./modules/as-qty4";
 import asRate6 from "./modules/as-rate6";
+import asRatio6 from "./modules/as-ratio6";
 import BASE_CURRENCY from "./modules/base-currency";
 import BASE_MINOR_DIGITS from "./modules/base-minor-digits";
 import BASE_RATE from "./modules/base-rate";
@@ -21,6 +22,7 @@ import type { ParsedDecimal } from "./modules/parse-decimal-text";
 import percentOf from "./modules/percent-of";
 import ppmOf from "./modules/ppm-of";
 import rateFromAmounts from "./modules/rate-from-amounts";
+import ratioOf from "./modules/ratio-of";
 import rescale from "./modules/rescale";
 import SCALE from "./modules/scale";
 import sum from "./modules/sum";
@@ -38,6 +40,7 @@ import type {
   Price4,
   Qty4,
   Rate6,
+  Ratio6,
   RoundingMode,
   ScaledInteger,
   ScaleInfo,
@@ -52,6 +55,7 @@ export {
   asPrice4,
   asQty4,
   asRate6,
+  asRatio6,
   BASE_CURRENCY,
   BASE_MINOR_DIGITS,
   BASE_RATE,
@@ -65,6 +69,7 @@ export {
   percentOf,
   ppmOf,
   rateFromAmounts,
+  ratioOf,
   rescale,
   SCALE,
   sum,
@@ -85,6 +90,7 @@ export type {
   Price4,
   Qty4,
   Rate6,
+  Ratio6,
   RoundingMode,
   RoundingOptions,
   ScaledInteger,
